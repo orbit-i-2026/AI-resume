@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* Theme tokens. Light ("Teal Professional") is the default; [data-theme="dark"] on <html> switches to dark.
+   Mirrored in /design/color-tokens.json, which lists contrast ratios. */
+@theme {
+  --color-bg: #f2f4f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f8fa;
+  --color-border: #e1e6ed;
+  --color-border-strong: #c3ccd8;
+  --color-text: #101828;
+  --color-text-muted: #526071;
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-soft: #e3f3f1;
+  --color-on-primary: #ffffff;
+  --color-accent: #14b8a6;
+  --color-success: #13764a;
+  --color-success-soft: #e4f4eb;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fdf3dc;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-on-danger: #ffffff;
+  --color-info: #1b5fa6;
+  --color-info-soft: #e7f0fb;
+  --color-header: #ffffff;
+  --color-header-text: #101828;
+  --color-sidebar: #0e1a2b;
+  --color-sidebar-hover: #17263c;
+  --color-sidebar-active: #1c3049;
+  --color-sidebar-text: #c6d1df;
+  --color-sidebar-muted: #7f8ea3;
+  --color-panel-head: #ffffff;
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, ui-sans-serif, system-ui, -apple-system, Roboto, sans-serif;
+  --radius-card: 10px;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.06);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0b1220;
+  --color-surface: #121b2c;
+  --color-surface-muted: #19243a;
+  --color-border: #243149;
+  --color-border-strong: #364562;
+  --color-text: #e7ecf4;
+  --color-text-muted: #9eabbf;
+  --color-primary: #2dd4bf;
+  --color-primary-hover: #5eead4;
+  --color-primary-soft: #0f2f31;
+  --color-on-primary: #042f2e;
+  --color-accent: #2dd4bf;
+  --color-success: #4ade80;
+  --color-success-soft: #0f2a1d;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #2c220c;
+  --color-danger: #f87171;
+  --color-danger-soft: #331618;
+  --color-on-danger: #2a0606;
+  --color-info: #60a5fa;
+  --color-info-soft: #0f2340;
+  --color-header: #121b2c;
+  --color-header-text: #e7ecf4;
+  --color-sidebar: #0a111d;
+  --color-sidebar-hover: #131d2f;
+  --color-sidebar-active: #18273d;
+  --color-panel-head: #121b2c;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus indicator for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
